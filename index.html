@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#073d25">
+  <meta name="description" content="Faluna Mind AI — a gentle space for mindfulness, stress relief, wellness guidance and personal growth.">
+  <title>FALUNA MIND AI — Where Growth Finds Its Light</title>
+  <style>
+    :root {
+      --forest: #073d25;
+      --forest-2: #0d5834;
+      --leaf: #277b45;
+      --gold: #c9a447;
+      --cream: #fbf7e9;
+      --ink: #183326;
+      --muted: #617267;
+      --white: #fffefa;
+      --shadow: 0 18px 50px rgba(8, 52, 32, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .nav-wrap {
+      position: absolute; z-index: 10; top: 0; left: 0; width: 100%;
+      padding: 20px clamp(18px, 5vw, 72px);
+    }
+    nav {
+      max-width: 1240px; margin: auto; display: flex; align-items: center;
+      justify-content: space-between; gap: 22px;
+    }
+    .brand { color: white; font-weight: 850; letter-spacing: .16em; font-size: 1rem; }
+    .brand span { display: block; font-size: .58rem; letter-spacing: .36em; font-weight: 600; opacity: .82; }
+    .nav-links { display: flex; gap: 28px; align-items: center; color: rgba(255,255,255,.92); font-size: .92rem; }
+    .nav-links a:hover { color: #f1d98f; }
+    .nav-cta, .btn {
+      display: inline-flex; justify-content: center; align-items: center; gap: 9px;
+      border: 0; border-radius: 999px; padding: 13px 22px; font-weight: 750;
+      cursor: pointer; transition: transform .2s, box-shadow .2s, background .2s;
+    }
+    .nav-cta { color: var(--forest); background: #f8edc9; }
+    .btn:hover, .nav-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 25px rgba(0,0,0,.15); }
+    .btn-primary { background: var(--forest); color: white; }
+    .btn-light { background: #fffdf5; color: var(--forest); }
+    .btn-outline { color: var(--forest); border: 1px solid rgba(7,61,37,.22); background: transparent; }
+    .menu-toggle { display: none; border: 1px solid rgba(255,255,255,.45); color: white; background: transparent; border-radius: 12px; padding: 8px 12px; }
+    .hero {
+      min-height: 790px; display: flex; align-items: center; position: relative; overflow: hidden;
+      background:
+        linear-gradient(90deg, rgba(4,35,22,.82) 0%, rgba(4,43,28,.63) 48%, rgba(4,43,28,.18) 100%),
+        url("faluna-background.jpg") center 42% / cover no-repeat;
+      color: white;
+    }
+    .hero::after {
+      content: ""; position: absolute; inset: auto 0 0; height: 150px;
+      background: linear-gradient(transparent, var(--cream)); pointer-events: none;
+    }
+    .hero-inner { width: min(1240px, 100%); margin: 0 auto; padding: 150px clamp(22px, 7vw, 92px) 170px; position: relative; z-index: 1; }
+    .eyebrow { color: #f0d98f; text-transform: uppercase; letter-spacing: .24em; font-size: .75rem; font-weight: 800; }
+    h1 { font-family: Georgia, "Times New Roman", serif; font-size: clamp(3.4rem, 8vw, 6.8rem); line-height: .98; letter-spacing: -.045em; max-width: 760px; margin: 20px 0 24px; font-weight: 600; }
+    h1 em { color: #f0d98f; font-weight: 500; }
+    .hero-copy { max-width: 570px; color: rgba(255,255,255,.9); font-size: clamp(1rem, 2vw, 1.2rem); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 32px; }
+    .hero-note { margin-top: 26px; color: rgba(255,255,255,.78); font-size: .85rem; }
+    .trust-strip { width: min(1120px, calc(100% - 36px)); margin: -54px auto 0; position: relative; z-index: 3; }
+    .trust-card {
+      background: rgba(255,253,245,.94); backdrop-filter: blur(12px); border: 1px solid rgba(201,164,71,.35);
+      border-radius: 24px; box-shadow: var(--shadow); display: grid; grid-template-columns: repeat(5,1fr); padding: 23px 12px;
+    }
+    .trust-item { text-align: center; padding: 8px 12px; border-right: 1px solid rgba(201,164,71,.45); }
+    .trust-item:last-child { border: 0; }
+    .trust-icon { font-size: 1.7rem; display: block; margin-bottom: 5px; }
+    .trust-item strong { font-size: .9rem; color: var(--forest); }
+    section { padding: 100px clamp(20px, 6vw, 76px); }
+    .section-inner { max-width: 1160px; margin: auto; }
+    .section-kicker { color: var(--leaf); text-transform: uppercase; letter-spacing: .2em; font-size: .72rem; font-weight: 850; }
+    h2 { font: 600 clamp(2.35rem, 5vw, 4rem)/1.08 Georgia, "Times New Roman", serif; color: var(--forest); letter-spacing: -.035em; margin: 13px 0 18px; }
+    .section-lead { max-width: 650px; color: var(--muted); font-size: 1.08rem; }
+    .intro-grid { display: grid; grid-template-columns: 1fr .9fr; gap: 70px; align-items: center; }
+    .quote-card {
+      background: linear-gradient(145deg, #0a482c, #0e6a3e); color: white; border-radius: 28px;
+      padding: clamp(28px, 5vw, 52px); box-shadow: var(--shadow); position: relative; overflow: hidden;
+    }
+    .quote-card::after { content: "✦"; position: absolute; right: 28px; top: 4px; color: rgba(240,217,143,.2); font-size: 9rem; }
+    .quote-card blockquote { margin: 0; position: relative; z-index: 1; font: italic 2rem/1.3 Georgia, serif; }
+    .quote-card p { color: rgba(255,255,255,.72); margin-bottom: 0; position: relative; z-index: 1; }
+    .features { background: #f3efdf; }
+    .center { text-align: center; }
+    .center .section-lead { margin: 0 auto; }
+    .feature-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; margin-top: 48px; }
+    .feature {
+      background: var(--white); border: 1px solid rgba(7,61,37,.08); border-radius: 22px; padding: 28px;
+      min-height: 230px; box-shadow: 0 8px 28px rgba(8,52,32,.045); transition: transform .2s, box-shadow .2s;
+    }
+    .feature:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
+    .feature-icon { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 17px; background: #e8f1df; font-size: 1.55rem; }
+    .feature h3 { color: var(--forest); margin: 18px 0 8px; font-size: 1.15rem; }
+    .feature p { color: var(--muted); margin: 0; font-size: .94rem; }
+    .how-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; margin-top: 45px; }
+    .step { border-top: 1px solid rgba(201,164,71,.7); padding-top: 20px; }
+    .step-num { color: var(--gold); font: 2.5rem Georgia,serif; }
+    .step h3 { color: var(--forest); margin: 8px 0; }
+    .step p { color: var(--muted); margin: 0; }
+    .cta-section { padding-top: 35px; }
+    .cta-panel {
+      background: linear-gradient(120deg, #073d25, #0e6840); color: white; border-radius: 30px;
+      padding: clamp(35px, 7vw, 76px); text-align: center; overflow: hidden; position: relative;
+    }
+    .cta-panel h2 { color: white; max-width: 750px; margin-left: auto; margin-right: auto; }
+    .cta-panel p { color: rgba(255,255,255,.78); max-width: 580px; margin: 0 auto 28px; }
+    footer { background: #062d1c; color: rgba(255,255,255,.75); padding: 38px 22px; }
+    .footer-inner { max-width: 1160px; margin: auto; display: flex; justify-content: space-between; gap: 22px; flex-wrap: wrap; align-items: center; }
+    footer .brand { color: white; }
+    .disclaimer { font-size: .78rem; max-width: 650px; color: rgba(255,255,255,.58); }
+    .chat-launch {
+      position: fixed; right: 22px; bottom: 22px; z-index: 20; border: 0; border-radius: 999px;
+      background: #d8bd6d; color: #073d25; padding: 15px 20px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 12px 32px rgba(0,0,0,.2);
+    }
+    .chat-panel {
+      display: none; position: fixed; z-index: 30; right: 22px; bottom: 88px; width: min(360px, calc(100vw - 32px));
+      background: #fffefa; border: 1px solid rgba(7,61,37,.15); border-radius: 22px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.22);
+    }
+    .chat-panel.open { display: block; }
+    .chat-head { background: var(--forest); color: white; padding: 17px 19px; display: flex; justify-content: space-between; align-items: center; }
+    .chat-head button { color: white; border: 0; background: transparent; font-size: 1.3rem; cursor: pointer; }
+    .chat-body { padding: 18px; }
+    .chat-message { background: #edf4e8; color: var(--ink); border-radius: 15px 15px 15px 4px; padding: 12px 14px; font-size: .9rem; }
+    .chat-options { display: grid; gap: 8px; margin-top: 14px; }
+    .chat-options button { background: white; border: 1px solid #d9e4d4; color: var(--forest); border-radius: 12px; padding: 10px; text-align: left; cursor: pointer; }
+    .chat-response { margin-top: 12px; color: var(--muted); font-size: .88rem; min-height: 42px; }
+    @media (max-width: 760px) {
+      .nav-links { display: none; position: absolute; top: 68px; left: 18px; right: 18px; padding: 18px; border-radius: 18px; background: #073d25; flex-direction: column; align-items: stretch; gap: 15px; }
+      .nav-links.show { display: flex; }
+      .menu-toggle { display: inline-block; }
+      .nav-cta { display: none; }
+      .hero { min-height: 720px; background-position: 57% center; }
+      .hero-inner { padding-top: 145px; }
+      .trust-card { grid-template-columns: repeat(2,1fr); }
+      .trust-item { border-right: 0; border-bottom: 1px solid rgba(201,164,71,.35); }
+      .trust-item:nth-last-child(-n+1) { border-bottom: 0; }
+      .intro-grid { grid-template-columns: 1fr; gap: 34px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .how-grid { grid-template-columns: 1fr; gap: 24px; }
+      section { padding-top: 76px; padding-bottom: 76px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="nav-wrap">
+    <nav aria-label="Main navigation">
+      <a class="brand" href="#home">FALUNA <span>MIND AI</span></a>
+      <div class="nav-links" id="navLinks">
+        <a href="#about">About</a><a href="#wellness">Wellness</a><a href="#how">How it works</a>
+      </div>
+      <a class="nav-cta" href="#wellness">Explore wellness ↗</a>
+      <button class="menu-toggle" id="menuToggle" aria-label="Open navigation">☰</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-inner">
+        <div class="eyebrow">A calmer way forward</div>
+        <h1>Make space for <em>your growth.</em></h1>
+        <p class="hero-copy">A thoughtful space for mindfulness, everyday stress support and personal growth. Take a breath, check in with yourself, and find your next small step.</p>
+        <div class="hero-actions">
+          <a class="btn btn-light" href="#wellness">Explore your wellbeing <span>↗</span></a>
+          <a class="btn btn-outline" style="border-color:rgba(255,255,255,.55);color:white" href="#about">Discover Faluna</a>
+        </div>
+        <div class="hero-note">Mind care • Stress relief • Wellness guidance • Personal growth</div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="trust-card">
+        <div class="trust-item"><span class="trust-icon">🌿</span><strong>Mind care</strong></div>
+        <div class="trust-item"><span class="trust-icon">💚</span><strong>Stress relief</strong></div>
+        <div class="trust-item"><span class="trust-icon">✧</span><strong>AI support</strong></div>
+        <div class="trust-item"><span class="trust-icon">🧘</span><strong>Wellness guidance</strong></div>
+        <div class="trust-item"><span class="trust-icon">🌱</span><strong>Personal growth</strong></div>
+      </div>
+    </div>
+
+    <section id="about">
+      <div class="section-inner intro-grid">
+        <div>
+          <div class="section-kicker">Welcome to Faluna</div>
+          <h2>Wellbeing begins with a moment for you.</h2>
+          <p class="section-lead">Life can feel full and fast. Faluna is designed to make the pause feel easier — with gentle prompts, supportive tools and ideas that help you build a healthier everyday rhythm.</p>
+          <p class="section-lead">No pressure to have everything figured out. Start where you are, and take one step at a time.</p>
+          <a class="btn btn-primary" style="margin-top:20px" href="#how">See how it works ↗</a>
+        </div>
+        <div class="quote-card">
+          <blockquote>“Where growth finds its light.”</blockquote>
+          <p>A little care, practised consistently, can create room for meaningful change.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="wellness">
+      <div class="section-inner">
+        <div class="center">
+          <div class="section-kicker">Your wellbeing toolkit</div>
+          <h2>Small steps. A brighter balance.</h2>
+          <p class="section-lead">Explore supportive spaces designed to help you pause, reflect and keep growing at your own pace.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature"><div class="feature-icon">🌿</div><h3>Mind care</h3><p>Make time to check in with your thoughts, feelings and everyday needs.</p></article>
+          <article class="feature"><div class="feature-icon">💚</div><h3>Stress relief</h3><p>Try calming breathing prompts and simple ways to reset during a busy day.</p></article>
+          <article class="feature"><div class="feature-icon">✧</div><h3>AI-powered support</h3><p>Explore guided reflection and supportive suggestions through the Faluna concept assistant.</p></article>
+          <article class="feature"><div class="feature-icon">🧘</div><h3>Wellness guidance</h3><p>Discover gentle routines for mindfulness, rest and a more balanced day.</p></article>
+          <article class="feature"><div class="feature-icon">🌱</div><h3>Personal growth</h3><p>Set meaningful intentions and celebrate the small steps that move you forward.</p></article>
+          <article class="feature"><div class="feature-icon">☀️</div><h3>Daily inspiration</h3><p>Find thoughtful reminders to approach yourself with patience and kindness.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="section-inner">
+        <div class="center">
+          <div class="section-kicker">A gentle beginning</div>
+          <h2>Your journey, one moment at a time.</h2>
+          <p class="section-lead">There is no perfect starting point. Choose what feels useful today.</p>
+        </div>
+        <div class="how-grid">
+          <div class="step"><div class="step-num">01</div><h3>Pause and check in</h3><p>Notice how you are feeling without judging yourself.</p></div>
+          <div class="step"><div class="step-num">02</div><h3>Choose your focus</h3><p>Pick a small area to explore, from calm breathing to personal goals.</p></div>
+          <div class="step"><div class="step-num">03</div><h3>Grow at your pace</h3><p>Return when you need a moment of reflection or a fresh start.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section">
+      <div class="section-inner">
+        <div class="cta-panel">
+          <div class="section-kicker" style="color:#f0d98f">Your next chapter can start small</div>
+          <h2>Give yourself room to grow.</h2>
+          <p>Take a quiet moment for your wellbeing. Your journey does not have to happen all at once.</p>
+          <a class="btn btn-light" href="#wellness">Explore Faluna <span>↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+      <a class="brand" href="#home">FALUNA <span>MIND AI</span></a>
+      <div>Where Growth Finds Its Light.</div>
+      <p class="disclaimer">Faluna Mind AI is presented here as a wellness website concept. Its content is for general wellbeing and reflection, not medical advice, diagnosis or emergency support. The demo assistant below is not connected to a live AI service.</p>
+    </div>
+  </footer>
+
+  <button class="chat-launch" id="chatLaunch">✧ Talk to Faluna</button>
+  <aside class="chat-panel" id="chatPanel" aria-label="Faluna demo assistant">
+    <div class="chat-head"><strong>Faluna gentle check-in</strong><button id="chatClose" aria-label="Close chat">×</button></div>
+    <div class="chat-body">
+      <div class="chat-message">Hello. 🌿 What would feel most helpful for you right now?</div>
+      <div class="chat-options">
+        <button data-answer="Take a slow breath in for four counts, then gently breathe out for six. Repeat a few times, without forcing it.">I need a calming moment</button>
+        <button data-answer="Try naming what is on your mind, what you can influence today, and one small next step. You do not need to solve everything at once.">I feel overwhelmed</button>
+        <button data-answer="Choose one kind, realistic intention for today. Small steps count, even when they seem ordinary.">I want to set a goal</button>
+      </div>
+      <div class="chat-response" id="chatResponse" aria-live="polite"></div>
+    </div>
+  </aside>
+
+  <script>
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+    menuToggle.addEventListener('click', () => navLinks.classList.toggle('show'));
+    navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', () => navLinks.classList.remove('show')));
+
+    const chatPanel = document.getElementById('chatPanel');
+    document.getElementById('chatLaunch').addEventListener('click', () => chatPanel.classList.add('open'));
+    document.getElementById('chatClose').addEventListener('click', () => chatPanel.classList.remove('open'));
+    document.querySelectorAll('.chat-options button').forEach(button => {
+      button.addEventListener('click', () => {
+        document.getElementById('chatResponse').textContent = button.dataset.answer;
+      });
+    });
+  </script>
+</body>
+</html>
